@@ -1,3 +1,12 @@
+﻿## Опубликовано (15.12.2026)
+
+| Хостинг | URL | Как выложено |
+|---|---|---|
+| GitHub Pages | https://waromn.github.io/donate/ | репозиторий waromn/donate, ветка main, Pages включён через API |
+| Netlify | https://donate-waromn.netlify.app/ | Netlify CLI, проект donate-waromn; SSO-защита отключена |
+| Cloudflare Pages | https://donate-waromn.pages.dev/ | wrangler, проект donate-waromn |
+
+Аккаунты (обе — через GitHub OAuth, на mail el.nebrey@gmail.com): Netlify — team «waromn's team»; Cloudflare — аккаунт d6d08f75c1e309a9c69deb0e4f9572f2.
 # Лендинг с кошельком для пожертвований
 
 ## Файл
@@ -37,3 +46,4 @@
 - рендер проверен в Edge (1280×2600) — скриншот `D:\gerb-scratch\donate-preview-tall.png`;
 - все 5 адресов в файле совпадают с `C:\Users\omn\wallet\addresses.txt`;
 - слов сида в HTML нет (проверено скриптом).
+
