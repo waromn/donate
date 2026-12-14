@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поддержать проект — CAM для 4-осевой обработки</title>
+<meta name="description" content="Поддержать разработку CAM для 4-осевой обработки на LinuxCNC. Адреса BTC, ETH, USDT, LTC.">
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg2: #131a33;
+    --card: rgba(255,255,255,.055);
+    --line: rgba(255,255,255,.12);
+    --text: #e9eefc;
+    --muted: #9aa7c7;
+    --accent: #5eead4;
+    --accent2: #8b5cf6;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(94,234,212,.18), transparent 60%),
+      radial-gradient(900px 600px at 90% 0%, rgba(139,92,246,.22), transparent 60%),
+      linear-gradient(160deg, var(--bg), var(--bg2) 70%);
+    background-attachment: fixed;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header.hero { padding: 72px 0 40px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; letter-spacing: .3px;
+    padding: 7px 14px; border-radius: 999px;
+    background: rgba(94,234,212,.10); border: 1px solid rgba(94,234,212,.35);
+    color: #bdf7ee;
+  }
+  h1 {
+    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1.08; margin: 22px 0 14px; letter-spacing: -.02em;
+  }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--accent), #a78bfa);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { font-size: 18px; color: #c7d2ee; max-width: 760px; margin: 0 0 28px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 12px 20px; border-radius: 12px;
+    font-weight: 600; text-decoration: none; font-size: 15px;
+    border: 1px solid transparent; cursor: pointer;
+  }
+  .btn.primary { background: linear-gradient(90deg, var(--accent), #a78bfa); color: #0b1020; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--accent); }
+  section { padding: 30px 0; }
+  h2 { font-size: 26px; margin: 0 0 18px; letter-spacing: -.01em; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .feature {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 18px;
+  }
+  .feature h3 { margin: 0 0 8px; font-size: 17px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .wallets { display: grid; gap: 14px; }
+  .wallet {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 18px;
+  }
+  .wallet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .wallet h3 { margin: 0; font-size: 19px; }
+  .net { color: var(--accent); font-size: 13px; letter-spacing: .2px; }
+  .explorer { color: var(--muted); font-size: 13px; text-decoration: none; white-space: nowrap; }
+  .explorer:hover { color: var(--accent); }
+  .wallet-body { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .qr { width: 132px; height: 132px; border-radius: 12px; background: #fff; padding: 6px; flex: none; }
+  .addr-wrap { flex: 1; min-width: 220px; }
+  .addr {
+    display: block; font-family: Consolas, "Cascadia Mono", monospace;
+    font-size: 14.5px; word-break: break-all; line-height: 1.5;
+    background: rgba(0,0,0,.28); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 10px;
+  }
+  .copy {
+    background: linear-gradient(90deg, var(--accent), #a78bfa); color: #0b1020;
+    border: 0; border-radius: 10px; padding: 9px 16px;
+    font-weight: 700; font-size: 14px; cursor: pointer;
+  }
+  .copy:hover { filter: brightness(1.08); }
+  .note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  .steps { counter-reset: s; display: grid; gap: 12px; }
+  .step {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px;
+  }
+  .step::before {
+    counter-increment: s; content: counter(s);
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(94,234,212,.14); color: var(--accent); font-weight: 700; font-size: 14px;
+  }
+  .step p { margin: 0; color: #cfd8f3; font-size: 14.5px; }
+  .warn {
+    background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.35);
+    border-radius: 14px; padding: 16px 18px; color: #f3e2b8; font-size: 14.5px;
+  }
+  footer { padding: 34px 0 46px; color: var(--muted); font-size: 13.5px; }
+  footer a { color: var(--accent); }
+  .toast {
+    position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);
+    background: #e9eefc; color: #0b1020; padding: 10px 18px; border-radius: 12px;
+    font-weight: 700; font-size: 14px; opacity: 0; pointer-events: none;
+    transition: all .2s ease; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 560px) {
+    .qr { width: 108px; height: 108px; }
+    header.hero { padding-top: 44px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">● открытая разработка · LinuxCNC · 4 оси</span>
+    <h1>Поддержите <span class="grad">разработку CAM</span></h1>
+    <p class="lead">
+      Свой генератор траекторий для 4-осевой обработки: спиральная чистовая, добор боком,
+      проверка зарезов и готовые программы под LinuxCNC. Без подписок и привязки к лицензиям.
+      Если работа помогает — поддержи, чем удобно.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#wallets">Выбрать кошелёк</a>
+      <a class="btn ghost" href="#how">Как перевести</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Что уже сделано</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>4-осевые траектории</h3>
+        <p>Спираль с непрерывным вращением A, зигзаг по слоям, черновая по 15 слоям.</p>
+      </div>
+      <div class="feature">
+        <h3>Проверка зарезов</h3>
+        <p>Каждая траектория прогоняется шаром фрезы по мешу: 0 точек глубже 0,15 мм.</p>
+      </div>
+      <div class="feature">
+        <h3>Готовый G-код</h3>
+        <p>Машинные слова X/Y/Z/A, G64 P0.100, F6000, проверка на реальном интерпретаторе.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="wallets">
+    <h2>Кошельки для перевода</h2>
+    <div class="wallets">
+
+      <article class="wallet">
+        <div class="wallet-head">
+          <div>
+            <h3>Bitcoin</h3>
+            <div class="net">BTC · native SegWit</div>
+          </div>
+          <a class="explorer" href="https://mempool.space/ru/address/bc1qf3p8l7ctnmfk3tsy8ckgfz9njazg42z9l7yu68" target="_blank" rel="noopener">в эксплорере ↗</a>
+        </div>
+        <div class="wallet-body">
+          <img class="qr" id="qr-btc-segwit" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC1klEQVR4nO1bTW6zQAx9NkhdgtQD9CjDDb4j9Uy9QThKDhAJlpVA/mTPkLREgsmiKRS/BQrxW1iynv9mIMEjaPkhOuD8ZfCKfQ7nL4NX7HM4fxm8Yp/D+cvgFfsczj8CnxJKAH0ZX9HqA/1ka57oTz74Ae6B+UEUnXZQbwMQuvQfNSjMJNv2Pxt8UH4/KTScVcSVCFE9kpyiustn+5MLzmZGHJ7fvn1S/BUs0r/tzwp4jXBwfnn3T/8iaOtLKeiL4en+sPN/JL6VFtgeMO1S6EagbUAIH4Bs2H92fg6/tRa5RmqtVMT03hUa2TG2z9/52WDnb0C/cn0X9COJKhltXahBNu0/Oz9n/m0w6sCro29dpNZZ5FM1PdI9Px/s/F/lI063p0on3Piw+VdTc6UGnX/NaiPyaWv+s/Oz+queIG1TDgKMEEvN7b+xtORM4UxTmt6a/+z8ZUhcTlUDTKYm2ChdkTQeiXRpieX63SdfNIL0frY2OW2t0NZA/KXR9/3znuuvIpZeqH6t/gablEzTUc6u3/3y+1IXki+anyf9wjL1tKl0/e5av51VWG2dRSuxmSqzpMLs/fOu+ytYEU6ngmk+gtbfa2r2/Lx3/Z5uTfRt9MXUZLl+9zv/UviwNVW8v5HGotC9xuMGoLqUG/Wfnb8MSdCg2v7qttPCdYmlwvb8vOP6G7SNivW3S1U3VuIEHZc8vns+PypMqyBUQ0nhfE3SJz0Tri5+Prjr+ouIQvfPmPbPteq5fx1sOvb9877zs2I6NbKEbPiSpD0//4X7kyLdSAj6aPU6R7wEHcelZ/qTC85mRhydT0S6pLT+qrNIa2sVDx5+w5818CrjO47Oly8XnnuLtF6X1evQvn/+C/U34TokKeIS2uD1d+f3J6nR74/0qxQ7CU7W+tn+ZIPzqYfkk3/fvQheNt/B+cvgFfsczl8Gr9jncP4yeMU+h/OXwSt2HJz/H89p1KibOt/iAAAAAElFTkSuQmCC" alt="QR BTC · native SegWit" loading="lazy">
+          <div class="addr-wrap">
+            <code class="addr" id="addr-btc-segwit">bc1qf3p8l7ctnmfk3tsy8ckgfz9njazg42z9l7yu68</code>
+            <button class="copy" data-addr="bc1qf3p8l7ctnmfk3tsy8ckgfz9njazg42z9l7yu68" data-target="addr-btc-segwit">
+              Копировать
+            </button>
+            <div class="note">Комиссия низкая, подтверждение 10–30 мин.</div>
+          </div>
+        </div>
+      </article>
+      <article class="wallet">
+        <div class="wallet-head">
+          <div>
+            <h3>Bitcoin</h3>
+            <div class="net">BTC · legacy</div>
+          </div>
+          <a class="explorer" href="https://mempool.space/ru/address/16Y6RM4HKedxy6BPUVvHD1dXx8Xsfrn9wd" target="_blank" rel="noopener">в эксплорере ↗</a>
+        </div>
+        <div class="wallet-body">
+          <img class="qr" id="qr-btc-legacy" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACl0lEQVR4nO1bTc6jMAy13UjfMr3BdxS42VwNjtIDjATLSiCP7ASImFFCF1+HFL9FFfBbWHrybygyvIKeXqIDGD8PKtj3MH4eVLDvYfw8qGDfw/h5UMG+h/GvwMcIB9CjC48AIyK28qNo3+jPcdAL3AvzGxYMchoAuBPNW8/SfN3UxOf2/zDoovwxRii2MCO2fgLuRheV1sB+rz9HQYeZAZfn93cJ2IcI6ieR+z/7UwCVCBfnu3+/9pND8L8dw/hef8j4P6KvlwIrWjaSkaXqAoxfoeryif0n4x/h99oi3+U4OsBWf2Apx6GdTvmHQcY/Qfzy9qL/fmKalT2f2n8yfh6sw49MRWEW6vwUx6XOLzPTOiRxdzb/yfh5cNAtKDiFrjkYOr8KryfTt974FcT9hoocHm9B+LDzsPitkQ9RtzVCJYhjkh7WrKyZ2vStuP6yRu0iqESyrq5U6bQmn81/Mv7R/orX0I052y/1Nwa26VtxfwUhYBdB0/wMSaY+m/9k/GP5eUFsqGJXFWH5ufb9xqi7q9sEjTbT/om62sC4rlw3IGfzn4yfBwvCwjnpn3X/7LdxeLFa/NbJbzQX67caGsgwIzSPr1CYNZzj6aT+HwZd9X5w3hKyhK5eDc5yq+D0Tsnyc/X3v9zjUokldFHlVkswvMUfMv5PzEcrklmIdUjaJmF5Y/W33v0zxPujKG06KcmjwvStef4dYtccTk0Svzb/fsD9bxO2GumtAigsfj+I758YPnL/9UCMqi6f69Tgfx509e8ne7wxNsMduf+exDo7aLrJWf/8EfWXtbVKLgl9eqdk+bn2/hm2hgqCtNvsZPrWx0f7f3cWlDf/BePnQQX7HsbPgwr2PYyfBxXsexg/DyrY4eL8P9bqKx4x579aAAAAAElFTkSuQmCC" alt="QR BTC · legacy" loading="lazy">
+          <div class="addr-wrap">
+            <code class="addr" id="addr-btc-legacy">16Y6RM4HKedxy6BPUVvHD1dXx8Xsfrn9wd</code>
+            <button class="copy" data-addr="16Y6RM4HKedxy6BPUVvHD1dXx8Xsfrn9wd" data-target="addr-btc-legacy">
+              Копировать
+            </button>
+            <div class="note">Старый формат, если кошелёк не понимает bc1.</div>
+          </div>
+        </div>
+      </article>
+      <article class="wallet">
+        <div class="wallet-head">
+          <div>
+            <h3>Ethereum</h3>
+            <div class="net">ETH · USDT ERC-20</div>
+          </div>
+          <a class="explorer" href="https://etherscan.io/address/0xFc38521a0769A28ddE22ACfc0516C140f5e8BB27" target="_blank" rel="noopener">в эксплорере ↗</a>
+        </div>
+        <div class="wallet-body">
+          <img class="qr" id="qr-eth" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAC3ElEQVR4nO1bQY6kMAy0DdIcQZoH7FPgB/uk0T5pfwBP6R+Q40hpeWUnZGlWCuEwLAyuAw1xHSyV7MR2Ghn2YKRddADj50Eb9jWMnwdt2Ncwfh60YV/D+HnQhn0N49+BjxE1wIg1YO8QAVwNAG629Qf6Uw7awb0xv2PBJG/TE3mQtfGHl59KTXxu/4tBN+W7OUJFVeyhEkGfqLYQ2Mf6UwoqZt6TX68XuocsNZ8ibQ3Y/T7WHzL+1+or0GTM4N59COAT+0/GL9K3EU0dAELj66Dq+FODOMp9Uv/J+CX8UY/IrebnN4Zuqhg/5E02YcUrvxhk/BPEL6dvliBmAA88toD8Gr3n85+Mnwdr8dOxBx7CqVmLpErWmAEaHygBw9n8J+PnwQFTKnMbqXobfeNQE/Mga1oim74X48McmT5GbVS1YlU1PMRq8Xvl/Lx6k/5VUFXftJ1l8XtdPguw14azpGbdesdWDtHSsww5+0B/ykE7uPflYxgo6Db7iLVQHCjo2nSwP+WgHdw78mHOynK+0v1XE7IG8aRnrjl0LT9fWd/GJ1VfEnKnm3Aqkkzfq+rL83xwLpeifZbW4vfCfOaHTPVF5F/tE3VIGIsk6XmM7cH+lIN2cO/bn8RukIYkpm6kq0OCxu6BeuY6yh8y/pf0n10rqfkpnxVjxzLab+ImLO3o+qT+k/F39Z85tq5eN2GI7Wjbf6/Gh8XwYNF/FqUH+dVOR3qYvle/P8mDk/kve8APlTtcohTDgf6Ug3Zw78iHRfGjCTmEacrPXbo6afF7ZX2nOPUNBVGYJMHfItjmv9+Ejx+T1r+f4RI0h01Y1v6PP1ugTca9+fXqm8FVHsC9sSqK0EyA4N4Zu+GM/pPxd92fhLEH5LGvFhzWcD6n/2T8PHjx55NQ5qabHIubWDZf+Db3J0Gl9WnNp7Uj/CHjZ0F58z8wfh60YV/D+HnQhn0N4+dBG/Y1jJ/H2fh/ALKE78Ngfyv1AAAAAElFTkSuQmCC" alt="QR ETH · USDT ERC-20" loading="lazy">
+          <div class="addr-wrap">
+            <code class="addr" id="addr-eth">0xFc38521a0769A28ddE22ACfc0516C140f5e8BB27</code>
+            <button class="copy" data-addr="0xFc38521a0769A28ddE22ACfc0516C140f5e8BB27" data-target="addr-eth">
+              Копировать
+            </button>
+            <div class="note">Сюда же USDT в сети ERC-20.</div>
+          </div>
+        </div>
+      </article>
+      <article class="wallet">
+        <div class="wallet-head">
+          <div>
+            <h3>Tether USD</h3>
+            <div class="net">USDT · TRC-20 (TRON)</div>
+          </div>
+          <a class="explorer" href="https://tronscan.org/#/address/TTEEfvEZJedP8qNTst8yjgwQxe9dnrDFJT" target="_blank" rel="noopener">в эксплорере ↗</a>
+        </div>
+        <div class="wallet-body">
+          <img class="qr" id="qr-usdt-trc20" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACr0lEQVR4nO1bUYrjMAyVlUA/E9gD9CjuzYYeaW6QHKUHWIg/BxI0SHaaxbM47seEuNb7SN3oUQRC1pPsGoJXMOJLdADlp4E79hjKTwN37DGUnwbu2GMoPw3cscdQfg18E9CCuTlj/iW41XY70J984AvcivmWGBMA3ftgMaZfONKNmOjc/mcDK+W7Z4YyRgmt43T22d0e7U8uMJtZJ7+Nvhs7/ZnBPuR9MwO4Y/1B5f8uf7zOvDU3BJbmX/j9HeAeIYLy8/gdEQ28sNNiaAB+uLBnE22RPqv/ucA6+aNIZJFW7kLmY2rI3KBhVbV4+XysP9nAfGrF9Zf+Y6GxB0Ox7Wz+o/Jz+t+bPHzruxi6i37uiELv2wfKWf3PB1bGB9/dDluZ7YilFb/rxMBKawpNMA1n8x+VnwZ5TFJrRTU/Zxkdr7oZJNIh5mfzH5WfNZ+8Shi/WDozJKoAQINrC/A/H1hl/gIHdMtfn7Ag+7MYONy6PxfMtzKwkvwVkcVZa+WdX110/lx2/aVQdX3ChtFVswovrs5af8vlm5trvYwKbZBbE9ZyaMfrl843yq6/wKnrzwLDLNJ/lSaJ32n9LV1fUUBYrZ0wb9d8MKzxLZEPW1QljKuSlhWt0PpbPL8hul85YR+hEkvr688ctP4Wy2/l6aNnH+1M4PhUX9D95U5JbO16zHA2/1H5uf3Rj0nHtI4rtf6+g34GiWp4t+awlcG0zp/f5v4kTVs7PD/lltzpONCfbGA+tWq+C3dxgqDi+1fPix06n3wfPnnp3M2cxJcw37jznTs9338T/mLMx7QY3w7LIYN96P2rQvlt+Ox4A17vOtPYT2Sk67WfclNnbk/qPyr/df0MsWoG7Y8K5Rv9f3cSmDb/gPLTwB17DOWngTv2GMpPA3fsMZSfBu7YoXL+N3cbxbUCUx6aAAAAAElFTkSuQmCC" alt="QR USDT · TRC-20 (TRON)" loading="lazy">
+          <div class="addr-wrap">
+            <code class="addr" id="addr-usdt-trc20">TTEEfvEZJedP8qNTst8yjgwQxe9dnrDFJT</code>
+            <button class="copy" data-addr="TTEEfvEZJedP8qNTst8yjgwQxe9dnrDFJT" data-target="addr-usdt-trc20">
+              Копировать
+            </button>
+            <div class="note">Самая дешёвая комиссия.</div>
+          </div>
+        </div>
+      </article>
+      <article class="wallet">
+        <div class="wallet-head">
+          <div>
+            <h3>Litecoin</h3>
+            <div class="net">LTC · native SegWit</div>
+          </div>
+          <a class="explorer" href="https://litecoinspace.org/address/ltc1q68vdvnap74vzw4rnsl57mtukx5jxjqyxr5vs5w" target="_blank" rel="noopener">в эксплорере ↗</a>
+        </div>
+        <div class="wallet-body">
+          <img class="qr" id="qr-ltc" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAADOklEQVR4nO1bUYrjMAyVEsN8ZmAO0KO4N5gjLXukuUFylB5gwPkccNAiWbYzuyxsaLZtar0PN0n9aEyFniTLSLAZU7edA2AkhZEURlIYSWEkhZEURjoSCRUOEF8XRHzlcCEPeJ7zhPNdXm8jjHQNyaUPP/I4v/HYE8LsIvoLAvgg3/dRPvCKX+qMdCjSXBwALEhiHzAQJUfBEA9yt9fbBCPtSaIRegIfFhQrAX9x/+mX/glGupdqFCAMi6PpPTqYTiRxBBLMcKQ1dUbagTQQiVYQceAg0YO/IMoXIidEFA+2pk0w0nfSJJlEyiteSIYUY/5IqsH5B7KBrEnbYKQjqQaVewKIQKwVAEMEgnlBWk+47et1Rro1CYgBvkiCDxxZ8jNREhYRGjnrSErCj8YHX1NnpKstQpCcArFFyJWEFaNcDWIvfZpnFtGMRfjQU/IHbBHJUbBnUNvg2eYjWlENQTIBEqfAT7MxZP0wH9GQjxhzcar6iJVgqPNgTTGLaGVfgwCQB840HfgPzj5nB+gDECYRCSXjePA1dUbaI9dgSJohW1vJH8QsGKwkFeYjnpkE+i+HLBiah4ptqIHIBH1mFtGIakznnjdAXaRJCpPDZ6pPypYGym64H6VWddvX64x0z1wDcuxYI8uVnAjMRzQTR4QSQpTaQ0WVDrOIpydBDhdjqUfUQUqYuXApVxZZtuQjKG2ES4WKv6nlymQHRUTMIp6ZBDWRSJAeqnoriWctU6UpD76mzkh7+AhYNcvk6mX85ihs77Mp0hCB2+iIfp7EDrjPsiBtjt/z9TbBSLtln6C6oFdJJkrjRClcmo94fhKVmEFO8BAFbqM78S2+5Aaa2brzWzzTBRxA4jl1zCwInr64T99xV3YuUx1jTRthpN8iS6qlyZp1rPtk0myLLNs70+U5qEynPaVTIndqr1oxj7KmTTCS4o8TWxMbg7+4KBtf8oim909H02sgO/fZnkUQzG9RT3LxCVAf3iL6sLCV4EHW1BlpB4sYWCDyYT5kO9Cr8Qtlh5zPcBxkTZ2RdqxHgJYdpH1q3ZCdu6kssmzvTFev/VLluZ3p+huMpDCSwkgKIymMpDCS4hlJvwClwJ+p4uPEXAAAAABJRU5ErkJggg==" alt="QR LTC · native SegWit" loading="lazy">
+          <div class="addr-wrap">
+            <code class="addr" id="addr-ltc">ltc1q68vdvnap74vzw4rnsl57mtukx5jxjqyxr5vs5w</code>
+            <button class="copy" data-addr="ltc1q68vdvnap74vzw4rnsl57mtukx5jxjqyxr5vs5w" data-target="addr-ltc">
+              Копировать
+            </button>
+            
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>Как перевести</h2>
+    <div class="steps">
+      <div class="step"><p>Выбери сеть и скопируй адрес или отсканируй QR.</p></div>
+      <div class="step"><p>Отправь любую сумму из своего кошелька. Комиссию платит отправитель.</p></div>
+      <div class="step"><p>Перевод появится после подтверждения в сети (BTC — 10–30 мин.).</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Безопасность</h2>
+    <div class="warn">
+      Это некастодиальный кошелёк: ключи только у владельца, переводы необратимы.
+      Адреса выше предназначены только для приёма — их можно публиковать.
+      Никому не сообщайте сид-фразу и не вводите её на сторонних сайтах.
+      Проверяйте адрес перед отправкой: первые и последние символы.
+    </div>
+  </section>
+
+  <footer>
+    Сделано вручную · <span id="year"></span> · пожертвования добровольные и не дают прав на результат работ.
+  </footer>
+</div>
+
+<div class="toast" id="toast">Адрес скопирован</div>
+
+<script>
+  const toast = document.getElementById('toast');
+  let t = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(t);
+    t = setTimeout(() => toast.classList.remove('show'), 1600);
+  }
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      ta.remove();
+      return ok;
+    }
+  }
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const ok = await copyText(btn.dataset.addr);
+      showToast(ok ? 'Адрес скопирован' : 'Не удалось скопировать — выделите вручную');
+    });
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
